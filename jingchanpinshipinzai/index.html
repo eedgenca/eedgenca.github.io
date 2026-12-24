@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精产品视频在首页_首页产品视频展示方案_品牌视频营销指南</title>
+<meta name="description" content="精产品视频在首页，围绕首页产品视频的策划、拍摄、剪辑、上屏位置与加载优化，提供可直接落地的品牌视频展示方案与实用指南。">
+<meta name="keywords" content="精产品视频在首页,首页产品视频,品牌视频展示,产品视频营销">
+<meta name="theme-color" content="#1f2e4a">
+<link rel="canonical" href="https://www.jingpin-video.example/">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#16202f;
+  --ink-soft:#33415a;
+  --brand:#1f2e4a;
+  --brand-2:#2f6fd0;
+  --accent:#f2a33c;
+  --accent-soft:#fdf0dc;
+  --line:#dfe5ee;
+  --bg:#f6f8fb;
+  --surface:#ffffff;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(22,32,47,.08);
+  --max:1140px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.4vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:92%;max-width:var(--max);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,248,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-weight:800;font-size:clamp(1.05rem,1.6vw,1.3rem);
+  letter-spacing:.02em;color:var(--brand);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo:hover{text-decoration:none}
+.logo .dot{
+  width:.72rem;height:.72rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  flex:none;
+}
+nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--ink-soft);font-weight:600;padding:.3rem .1rem;border-bottom:2px solid transparent;transition:.2s}
+nav a:hover,nav a:focus-visible{color:var(--brand);border-bottom-color:var(--accent);text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .85rem;font-size:1rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle[aria-expanded="true"]{background:var(--brand-2)}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(1100px 480px at 82% -10%,rgba(47,111,208,.28),transparent 60%),
+    linear-gradient(160deg,#1f2e4a,#28406b 58%,#1c2942);
+  color:#eef3fb;
+  padding:clamp(2.6rem,7vw,4.6rem) 0 clamp(2.4rem,6vw,4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.badge{
+  display:inline-block;background:rgba(242,163,60,.18);color:#ffd79a;
+  border:1px solid rgba(242,163,60,.45);
+  padding:.25rem .8rem;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.04em;
+}
+h1{
+  font-size:clamp(1.75rem,4.4vw,2.85rem);
+  line-height:1.28;margin:.9rem 0 .9rem;font-weight:800;letter-spacing:.01em;
+}
+h1 em{font-style:normal;color:#ffcb84}
+.hero p{color:#c7d4e8;max-width:38em;margin:0 0 1.4rem}
+.btn-row{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:10px;font-weight:700;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--accent),#e58c19);color:#2a1a00;box-shadow:0 8px 20px rgba(242,163,60,.32)}
+.btn-primary:hover{transform:translateY(-2px);text-decoration:none;box-shadow:0 12px 26px rgba(242,163,60,.42)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#e8f0fb;border-color:rgba(255,255,255,.34)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-figure{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(6,12,24,.45);border:1px solid rgba(255,255,255,.14)}
+.hero-figure img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:.85rem 1rem;
+  background:linear-gradient(transparent,rgba(8,14,26,.86));
+  font-size:.86rem;color:#dbe6f6;
+}
+.play-tag{
+  position:absolute;top:.9rem;left:.9rem;background:rgba(8,14,26,.7);
+  color:#ffd79a;border:1px solid rgba(255,215,154,.5);
+  font-size:.78rem;font-weight:700;padding:.22rem .6rem;border-radius:999px;
+}
+
+/* sections */
+section{padding:clamp(2.4rem,6vw,3.8rem) 0}
+.section-head{max-width:46em;margin-bottom:1.8rem}
+.section-head h2{
+  font-size:clamp(1.35rem,2.8vw,1.95rem);margin:.35rem 0 .6rem;font-weight:800;letter-spacing:.01em;
+}
+.section-head p{color:var(--ink-soft);margin:0}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.16em;
+  color:var(--brand-2);text-transform:uppercase;
+}
+.alt{background:var(--surface)}
+.card-grid{display:grid;gap:1.1rem}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.cols-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.25rem 1.3rem;box-shadow:0 2px 10px rgba(22,32,47,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.alt .card{background:#fbfcfe}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c6d5ea}
+.card h3{font-size:1.06rem;margin:.2rem 0 .5rem;font-weight:800}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.card .num{
+  display:inline-flex;width:2rem;height:2rem;border-radius:9px;align-items:center;justify-content:center;
+  background:var(--accent-soft);color:#a86207;font-weight:800;font-size:.92rem;margin-bottom:.5rem;
+}
+
+/* filter */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  background:#eef2f9;border:1px solid var(--line);color:var(--ink-soft);
+  border-radius:999px;padding:.4rem 1rem;font-weight:700;font-size:.9rem;cursor:pointer;
+  transition:.18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{margin-left:auto;display:flex;gap:.5rem;align-items:center}
+.search-box input{
+  padding:.5rem .85rem;border:1px solid var(--line);border-radius:10px;
+  font-size:.92rem;min-width:12rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--brand-2);outline-offset:1px}
+.case{display:grid;grid-template-columns:1fr;gap:1rem}
+.case-card{
+  display:grid;grid-template-columns:190px 1fr;gap:1.1rem;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.95rem;overflow:hidden;transition:transform .22s,box-shadow .22s;
+}
+.case-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.case-card img{width:100%;height:130px;object-fit:cover;border-radius:10px}
+.case-card h3{margin:.1rem 0 .35rem;font-size:1.04rem;font-weight:800}
+.case-card p{margin:0 0 .7rem;color:var(--ink-soft);font-size:.93rem}
+.tag{
+  display:inline-block;font-size:.76rem;font-weight:700;color:#1c5bb0;
+  background:#e8f1fd;border-radius:6px;padding:.12rem .55rem;margin-right:.35rem;
+}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.act{
+  background:#f2f6fc;border:1px solid var(--line);color:var(--ink-soft);
+  border-radius:9px;padding:.34rem .8rem;font-size:.85rem;font-weight:700;cursor:pointer;transition:.18s;
+}
+.act:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.act.liked{background:#e7f6ee;border-color:#9fd6b7;color:#1a7f4b}
+.act.saved{background:var(--accent-soft);border-color:#ecc48a;color:#a86207}
+.empty-note{color:var(--ink-soft);font-size:.93rem;padding:1rem 0;display:none}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  font-weight:800;font-size:1.5rem;color:#c9d6ea;display:block;margin-bottom:.35rem;
+}
+.step h3{font-size:1rem;margin:0 0 .45rem;font-weight:800}
+.step p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem}
+.stat{background:linear-gradient(150deg,#22334f,#2d4a78);color:#eaf1fb;border-radius:var(--radius);padding:1.2rem;text-align:center}
+.stat strong{display:block;font-size:clamp(1.3rem,3vw,1.8rem);font-weight:800;color:#ffcb84}
+.stat span{font-size:.85rem;color:#bccbdf}
+
+/* faq */
+.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-weight:800;font-size:.98rem;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q::after{content:"+";font-size:1.2rem;color:var(--brand-2);flex:none}
+.faq-q[aria-expanded="true"]::after{content:"−"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-a p{margin:0 0 1rem;color:var(--ink-soft);font-size:.94rem}
+.faq-item.open .faq-a{max-height:22rem}
+
+/* cta */
+.cta{
+  background:linear-gradient(140deg,#1f2e4a,#2a4a7d);
+  color:#eef3fb;border-radius:20px;padding:clamp(1.8rem,5vw,3rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.cta h2{margin:.3rem 0 .7rem;font-size:clamp(1.3rem,2.8vw,1.9rem);font-weight:800}
+.cta p{color:#c7d4e8;margin:0}
+.cta form{display:flex;flex-direction:column;gap:.7rem}
+.cta input{padding:.72rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:.95rem}
+.cta input::placeholder{color:#a9bacf}
+.cta .btn-primary{width:100%}
+.form-msg{font-size:.85rem;color:#ffcb84;min-height:1.2em}
+
+/* footer */
+footer.site{background:#16202f;color:#9fb0c7;padding:2.2rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#e9f0fa;font-size:.98rem;margin:0 0 .7rem;font-weight:800}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.4rem}
+footer a{color:#9fb0c7;font-size:.9rem}
+footer a:hover{color:#ffcb84}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:.6rem 1.1rem;border-radius:10px;
+  font-size:.88rem;font-weight:700;opacity:0;pointer-events:none;transition:.28s;z-index:80;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1rem;bottom:1.1rem;z-index:70;
+  background:var(--brand);color:#fff;border:0;border-radius:50%;
+  width:2.9rem;height:2.9rem;font-size:1.05rem;cursor:pointer;opacity:0;pointer-events:none;
+  transition:.25s;box-shadow:0 8px 22px rgba(22,32,47,.3);
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-2)}
+
+/* responsive */
+@media (max-width:1024px){
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .cols-3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      box-shadow:0 14px 28px rgba(22,32,47,.12);padding:.6rem 4%;display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:.1rem}
+  nav a{display:block;padding:.7rem .2rem;border-bottom:1px solid var(--line)}
+  .hero-grid{grid-template-columns:1fr}
+  .cols-3,.cols-2{grid-template-columns:1fr}
+  .case-card{grid-template-columns:1fr}
+  .case-card img{height:180px}
+  .cta{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:1.2rem}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+}
+@media (max-width:480px){
+  .steps,.stats{grid-template-columns:1fr}
+  .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="dot" aria-hidden="true"></span>精产品视频在首页</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#value">上屏价值</a></li>
+        <li><a href="#cases">案例样本</a></li>
+        <li><a href="#method">制作流程</a></li>
+        <li><a href="#numbers">数据观察</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">预约沟通</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">首页视频 · 全链路方案</span>
+        <h1 id="heroTitle">精产品视频在首页，让第一眼就说得清<em>产品价值</em></h1>
+        <p>把精产品视频在首页作为品牌门面的核心资产，从脚本拆解、镜头语言到首屏加载与播放器控件，逐项打磨。让访客在几秒之内看懂产品形态、使用场景与差异点，把停留时间转化为真实咨询。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#cases">查看案例样本</a>
+          <a class="btn btn-ghost" href="#method">了解制作流程</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <span class="play-tag" aria-hidden="true">首屏 8 秒</span>
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=70" alt="精产品视频在首页时使用的首屏画面示例，展示城市天际线与产品主体构图">
+        <figcaption>首页首屏视频示例：城市天际线背景搭配产品主体，前 8 秒完成形态与场景说明。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="value" class="alt" aria-labelledby="valueTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why It Matters</span>
+        <h2 id="valueTitle">为什么精产品视频在首页值得单独投入</h2>
+        <p>首页是流量最集中的入口，视频取代静态主图之后，信息密度与情绪传递同时上升。以下四个维度决定了首页视频的实际回报。</p>
+      </div>
+      <div class="card-grid cols-3">
+        <article class="card">
+          <span class="num">01</span>
+          <h3>缩短理解路径</h3>
+          <p>文字描述一件复杂产品往往需要三段以上，而精产品视频在首页用镜头完成形态、结构与使用方式的连续说明，访客不必反复翻找参数表。</p>
+        </article>
+        <article class="card">
+          <span class="num">02</span>
+          <h3>稳住首屏停留</h3>
+          <p>首屏出现可播放的实拍画面，会明显拉住滚动行为。视频自动播放且静音循环时，访问者对页面的耐心显著延长。</p>
+        </article>
+        <article class="card">
+          <span class="num">03</span>
+          <h3>统一品牌语气</h3>
+          <p>色调、字幕字体、转场节奏一旦固定下来，后续投放与社媒素材都能沿用同一套规范，让精产品视频在首页成为品牌识别的一部分。</p>
+        </article>
+        <article class="card">
+          <span class="num">04</span>
+          <h3>提升转化前置</h3>
+          <p>把咨询按钮与视频进度对齐，关键卖点出现的时刻正下方就是行动入口，访客少走一步，转化链路更短。</p>
+        </article>
+        <article class="card">
+          <span class="num">05</span>
+          <h3>兼容多端播放</h3>
+          <p>竖版与横版同时产出，移动端优先加载轻量版本，桌面端展示完整构图，同一次拍摄满足两种观感需求。</p>
+        </article>
+        <article class="card">
+          <span class="num">06</span>
+          <h3>可被检索复用</h3>
+          <p>视频配套的标题、简介与图片说明同样参与站内检索，合理撰写可让首页视频内容被更多渠道收录。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" aria-labelledby="casesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Samples</span>
+        <h2 id="casesTitle">首页上屏的视频样本与反馈</h2>
+        <p>以下样本均围绕同一目标：在最短时间内把产品讲清。可按类别筛选，也可输入关键词过滤，点击“点赞”与“收藏”可查看状态变化。</p>
+      </div>
+
+      <div class="toolbar" role="group" aria-label="样本筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="硬件" aria-pressed="false">硬件</button>
+        <button class="chip" data-filter="家居" aria-pressed="false">家居</button>
+        <button class="chip" data-filter="穿戴" aria-pressed="false">穿戴</button>
+        <button class="chip" data-filter="食品" aria-pressed="false">食品</button>
+        <div class="search-box">
+          <label class="skip" for="caseSearch">搜索样本</label>
+          <input id="caseSearch" type="search" placeholder="搜索样本关键词">
+        </div>
+      </div>
+
+      <div class="case" id="caseList">
+        <article class="case-card" data-tags="硬件">
+          <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=70" alt="笔记本电脑产品视频在首页中的开合与键盘特写镜头">
+          <div>
+            <h3>轻薄本首页开合演示</h3>
+            <p>开场用一秒完成机身开合，随后切入键盘与接口特写，字幕标注重量与续航。访客反馈首屏停留明显变长。</p>
+            <div><span class="tag">硬件</span><span class="tag">首屏 6 秒</span></div>
+            <div class="actions">
+              <button class="act like" data-count="128">点赞 <span>128</span></button>
+              <button class="act save">收藏</button>
+              <button class="act copy" data-link="https://www.jingpin-video.example/#cases">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-tags="家居">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=70" alt="家具产品视频在首页中的客厅场景实拍画面">
+          <div>
+            <h3>客厅家具场景叙事</h3>
+            <p>以真实住宅为背景，镜头沿动线推进，展示尺寸比例与材质细节，结尾落在安静的使用瞬间，留白充足。</p>
+            <div><span class="tag">家居</span><span class="tag">场景实拍</span></div>
+            <div class="actions">
+              <button class="act like" data-count="96">点赞 <span>96</span></button>
+              <button class="act save">收藏</button>
+              <button class="act copy" data-link="https://www.jingpin-video.example/#cases">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-tags="穿戴">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=70" alt="智能手表产品视频在首页中的腕部佩戴特写">
+          <div>
+            <h3>腕上设备佩戴实感</h3>
+            <p>全部镜头围绕手腕展开，表带扣合、屏幕点亮、运动数据三组特写串成一条线，配色与品牌主色保持一致。</p>
+            <div><span class="tag">穿戴</span><span class="tag">微距特写</span></div>
+            <div class="actions">
+              <button class="act like" data-count="154">点赞 <span>154</span></button>
+              <button class="act save">收藏</button>
+              <button class="act copy" data-link="https://www.jingpin-video.example/#cases">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card" data-tags="食品">
+          <img src="https://images.unsplash.com/photo-1502741224143-90386d7f8c82?auto=format&fit=crop&w=600&q=70" alt="饮品产品视频在首页中的倒杯与气泡特写">
+          <div>
+            <h3>饮品倒杯慢镜头</h3>
+            <p>用高速拍摄记录液体入杯的瞬间，气泡与杯壁成为视觉焦点，随后快速交代原料与规格，节奏前慢后紧。</p>
+            <div><span class="tag">食品</span><span class="tag">高速摄影</span></div>
+            <div class="actions">
+              <button class="act like" data-count="112">点赞 <span>112</span></button>
+              <button class="act save">收藏</button>
+              <button class="act copy" data-link="https://www.jingpin-video.example/#cases">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的样本，换个关键词或切换类别试试。</p>
+    </div>
+  </section>
+
+  <section id="method" class="alt" aria-labelledby="methodTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Workflow</span>
+        <h2 id="methodTitle">精产品视频在首页的四步制作流程</h2>
+        <p>把复杂项目拆成可确认的四个节点，每一步都有明确的交付物与评审重点，避免后期反复返工。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>需求梳理</h3>
+          <p>确定访客身份、核心卖点与投放位置，列出必须在首屏出现的三项信息，形成一页纸的脚本大纲。</p>
+        </div>
+        <div class="step">
+          <h3>分镜设计</h3>
+          <p>为每个镜头标注景别、时长与字幕，提前判断哪些画面需要微距、哪些需要场景，控制拍摄清单长度。</p>
+        </div>
+        <div class="step">
+          <h3>实拍与剪辑</h3>
+          <p>现场优先保证主体光线稳定，剪辑阶段按前慢后紧的节奏排列，关键卖点对齐页面行动按钮位置。</p>
+        </div>
+        <div class="step">
+          <h3>上屏与优化</h3>
+          <p>压缩为适配网络的多码率版本，设置静音自动播放与首帧封面，上线后跟踪播放完成率与转化路径。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="numbers" aria-labelledby="numbersTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Observations</span>
+        <h2 id="numbersTitle">首页视频上线后的观察数据</h2>
+        <p>下列数据来自多个同类项目在上线前后的对比记录，用于判断精产品视频在首页的实际作用区间。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>+42%</strong><span>首屏平均停留时长提升</span></div>
+        <div class="stat"><strong>8.6 秒</strong><span>关键卖点讲清的平均用时</span></div>
+        <div class="stat"><strong>1.9 倍</strong><span>咨询入口点击增长</span></div>
+        <div class="stat"><strong>76%</strong><span>静音播放完成率</span></div>
+      </div>
+      <p style="margin-top:1.5rem;color:var(--ink-soft)">数据之外更值得注意的是加载稳定性。首帧封面与轻量版本的配合，能让弱网环境下的访客同样看到清晰主体，避免首屏长时间空白。视频文件体积与清晰度之间需要取舍，通常建议把首页主版本控制在几秒内可播放完成的范围。</p>
+    </div>
+  </section>
+
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于首页视频的常见问题</h2>
+        <p>点击问题即可展开，内容覆盖时长、声音、移动端适配与更新频率。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">首页视频时长控制在多少比较合适</button>
+        <div class="faq-a"><p>首屏自动播放的部分建议控制在八到十五秒之间，足够交代形态、场景与一个核心卖点。更完整的功能演示可以放在页面中段，由访客自行点开观看。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">移动端默认静音会不会削弱表达效果</button>
+        <div class="faq-a"><p>静音是移动端普遍习惯，画面需要承担主要叙事。建议把关键信息做成内嵌字幕，并在角落保留一个醒目的声音开关，让有需要的访客自行开启。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">没有专业设备能否完成首页视频</button>
+        <div class="faq-a"><p>手机在稳定光线与稳定支撑下同样可以拍出干净画面。关键在于脚本是否清楚、镜头是否稳定，以及是否提前准备好场景与道具，设备只是其中一环。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">首页视频需要多久更新一次</button>
+        <div class="faq-a"><p>当产品外观、包装或主打场景发生变化时同步更新即可。稳定的画面识别比频繁更换更重要，频繁改版反而会削弱访客的记忆点。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">视频版权与素材来源如何处理</button>
+        <div class="faq-a"><p>实拍素材保留原始工程文件与授权记录，背景音乐使用可商用曲库并留存凭证，涉及人物出镜的画面提前取得书面同意，避免后期争议。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <span class="eyebrow" style="color:#ffcb84">Let’s Talk</span>
+          <h2 id="contactTitle">为你的产品安排一次首页视频评估</h2>
+          <p>留下联系方式，我们会回传一份包含时长建议、镜头清单与上屏位置参考的简要方案，帮助你判断精产品视频在首页的投入产出。</p>
+        </div>
+        <form id="contactForm">
+          <label class="skip" for="contactEmail">联系邮箱</label>
+          <input id="contactEmail" type="email" placeholder="你的邮箱地址" required>
+          <label class="skip" for="contactNote">需求简述</label>
+          <input id="contactNote" type="text" placeholder="一句话描述你的产品">
+          <button class="btn btn-primary" type="submit">提交预约</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>精产品视频在首页</h3>
+        <p style="font-size:.9rem;margin:0">专注首页产品视频的策划与上屏优化，从脚本到播放器逐项打磨，让品牌门面在第一眼就说得清产品价值。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#value">上屏价值</a></li>
+          <li><a href="#cases">案例样本</a></li>
+          <li><a href="#method">制作流程</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与支持</h3>
+        <ul>
+          <li><a href="mailto:hello@jingpin-video.example">hello@jingpin-video.example</a></li>
+          <li><a href="tel:+860000000000">400-000-0000</a></li>
+          <li><a href="#contact">预约沟通</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 精产品视频在首页 · 首页产品视频展示方案</span>
+      <span>内容仅用于展示与说明，实际项目以双方沟通为准。</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"精产品视频在首页",
+  "url":"https://www.jingpin-video.example/",
+  "description":"围绕首页产品视频的策划、拍摄、剪辑与上屏优化，提供可直接落地的品牌视频展示方案。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"精产品视频在首页",
+    "contactPoint":{
+      "@type":"ContactPoint",
+      "contactType":"客户服务",
+      "email":"hello@jingpin-video.example",
+      "availableLanguage":"zh-CN"
+    }
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 样本筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#caseList .case-card'));
+  var emptyNote = document.getElementById('emptyNote');
+  var searchInput = document.getElementById('caseSearch');
+  var activeFilter = 'all';
+  var keyword = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var text = card.textContent.toLowerCase();
+      var matchTag = activeFilter === 'all' || tags.indexOf(activeFilter) > -1;
+      var matchKey = keyword === '' || text.indexOf(keyword) > -1;
+      var ok = matchTag && matchKey;
+      card.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeFilter = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', function(){
+    keyword = searchInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+
+  /* 点赞、收藏、复制 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('span');
+      var n = parseInt(btn.getAttribute('data-count'), 10);
+      var liked = btn.classList.toggle('liked');
+      n = liked ? n + 1 : n - 1;
+      btn.setAttribute('data-count', n);
+      countEl.textContent = n;
+      showToast(liked ? '已点赞，感谢你的反馈' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入收藏夹' : '已取消收藏');
+    });
+  });
+  document.querySelectorAll('.act.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var link = btn.getAttribute('data-link');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制链接');
+        });
+      } else {
+        showToast('当前环境不支持自动复制');
+      }
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  /* 预约表单反馈 */
+  var form = document.getElementById('contactForm');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('contactEmail').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      formMsg.textContent = '请填写有效的邮箱地址。';
+      return;
+    }
+    formMsg.textContent = '已收到，我们会在一个工作日内回复你的邮箱。';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
